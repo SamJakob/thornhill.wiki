@@ -7,8 +7,18 @@
     ```
 1. Next, install the GCC ELF cross-compile toolchain with:
     ```bash
-    brew install x86_64-elf-binutils
     brew install x86_64-elf-gcc
+    ```
+1. Then, install `x86_64-elf-binutils` in interactive mode. We need to add `--enable-targets=all` to get EFI app support:
+   ```bash
+   brew install --build-from-source x86_64-elf-binutils -i
+   echo "--enable-targets=all" >> ./configure.ac
+   # after you ran brew install, it should have displayed a message indicating
+   # which prefix to install to.
+   ./configure --program-prefix="x86_64-elf-" --prefix="<< the prefix from brew install >>"
+   make
+   make install
+   exit
    ```
 1. Grab a supplementary ELF header (`elf.h`) file with:
    ```bash
