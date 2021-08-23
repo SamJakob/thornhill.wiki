@@ -22,3 +22,10 @@
    make
    sudo ARCH=x86_64 make install
    ```
+
+## Install remaining dependencies
+*Then, install the remaining build-system dependencies*
+```bash
+brew install dosfstools
+brew install mtools
+```
