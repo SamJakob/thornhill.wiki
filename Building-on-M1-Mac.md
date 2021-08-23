@@ -1,0 +1,24 @@
+## Building `gnu-efi`
+*Build the patched copy of `gnu-efi` 3.0.14 in `third-party/gnu-efi`.*
+
+1. If you don't already have [Homebrew](https://brew.sh) installed, I'd highly recommend installing it:
+    ```bash
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    ```
+1. Next, install the GCC ELF cross-compile toolchain with:
+    ```bash
+    brew install x86_64-elf-binutils
+    brew install x86_64-elf-gcc
+   ```
+1. Grab a supplementary ELF header (`elf.h`) file with:
+   ```bash
+   curl https://gist.githubusercontent.com/SamJakob/8b0de39e1d1fcde5c7df204d7e2d899b/raw/elf.h | sudo tee /usr/local/include/elf.h
+   ```
+   > I've modified [this file](https://gist.github.com/mlafeldt/3885346) based on suggestions in a reply such that it compiles on macOS 11.
+1. Build `gnu-efi` with:
+   ```bash
+   export CROSS_COMPILE="x86_64-elf-"
+   export CFLAGS='-I /usr/local/include'
+   make
+   sudo ARCH=x86_64 make install
+   ```
