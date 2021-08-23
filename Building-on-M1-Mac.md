@@ -1,4 +1,4 @@
-# Building `gnu-efi`
+## Building `gnu-efi`
 *Build the patched copy of `gnu-efi` 3.0.14 in `third-party/gnu-efi`.*
 
 1. If you don't already have [Homebrew](https://brew.sh) installed, I'd highly recommend installing it:
@@ -23,7 +23,7 @@
    sudo ARCH=x86_64 make install
    ```
 
-# Install remaining dependencies
+## Install remaining dependencies
 *Then, install the remaining build-system dependencies*
 ```bash
 brew install dosfstools
