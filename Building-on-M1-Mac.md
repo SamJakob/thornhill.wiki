@@ -42,3 +42,9 @@
 brew install dosfstools
 brew install mtools
 ```
+
+***
+
+**Credits:**
+- original `elf.h` for macOS: https://gist.github.com/mlafeldt/3885346
+- (lunablanca) build gnu-efi for M1 Mac: https://translate.google.com/translate?hl=en&sl=ja&u=https://lunablanca.net/build-gnu-efi-m1/&prev=search&pto=aue
