@@ -1,10 +1,6 @@
 ## Install the build chain
 *Compile `x86_64-elf-binutils` with the tools we require, then compile the cross-compiler (`x86_64-elf-gcc`) without a hosted standard library.*
 
-1. Next, install the GCC ELF cross-compile toolchain with:
-    ```bash
-    brew install x86_64-elf-gcc
-    ```
 1. Install `x86_64-elf-binutils` in interactive mode. We need to add `--enable-targets=all` to get EFI app support:
    ```bash
    brew install --build-from-source x86_64-elf-binutils -i
