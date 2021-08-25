@@ -10,7 +10,7 @@
    brew install --build-from-source x86_64-elf-binutils -i
    # after you ran brew install, it should have displayed a message indicating
    # which prefix to install to.
-   ./configure --enable-targets=all --program-prefix="x86_64-elf-" --prefix="<< the prefix from brew install >>"
+   ./configure --enable-targets=all --target="x86_64-elf" --disable-nls --prefix="<< the prefix from brew install >>"
    make
    make install
    exit
