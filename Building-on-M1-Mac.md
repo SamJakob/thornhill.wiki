@@ -1,11 +1,11 @@
 ## Install the build chain
-*Install the cross-compiler `x86_64-elf-gcc` and compile `x86_64-elf-binutils` with the tools we require.*
+*Compile `x86_64-elf-binutils` with the tools we require, then compile the cross-compiler (`x86_64-elf-gcc`) without a hosted standard library.*
 
 1. Next, install the GCC ELF cross-compile toolchain with:
     ```bash
     brew install x86_64-elf-gcc
     ```
-1. Then, install `x86_64-elf-binutils` in interactive mode. We need to add `--enable-targets=all` to get EFI app support:
+1. Install `x86_64-elf-binutils` in interactive mode. We need to add `--enable-targets=all` to get EFI app support:
    ```bash
    brew install --build-from-source x86_64-elf-binutils -i
    # after you ran brew install, it should have displayed a message indicating
@@ -13,6 +13,21 @@
    ./configure --enable-targets=all --target="x86_64-elf" --disable-nls --prefix="<< the prefix from brew install >>"
    make
    make install
+   exit
+   ```
+1. Next, run a similar procedure for the GCC ELF cross-compile toolchain:
+   ```bash
+   brew install x86_64-elf-gcc --build-from-source -I
+   # gcc misbehaves if you don't install from a sub-directory
+   mkdir x86_64-elf-gcc-build; cd x86_64-elf-gcc-build
+   # after you ran brew install, it should have displayed a message indicating
+   # which prefix to install to.
+   ../configure --target=x86_64-elf --prefix="<< the prefix from brew install >>" --disable-nls --without-isl --without-headers --enable-languages=c,c++ --with-as="$(which x86_64-elf-as)" --with-ld="$(which x86_64-elf-ld)" --disable-hosted-libstdcxx
+   # now make gcc and libgcc
+   make all-gcc
+   make install-gcc
+   make all-target-libgcc
+   make install-target-libgcc
    exit
    ```
 
