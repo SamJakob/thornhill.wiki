@@ -74,3 +74,6 @@ export CFLAGS="-I $HOME/include"
 make
 make install PREFIX="$GCCPREFIX"
 ```
+
+## Building `cmake`
+Refer to step #1 of the (README Setup guide)[https://github.com/SamJakob/thornhill#setup].
