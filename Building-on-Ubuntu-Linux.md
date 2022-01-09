@@ -58,3 +58,19 @@ make all-target-libgcc
 make install-target-libgcc
 ```
 
+## Building `gnu-efi`
+1. Create a local include directory for yourself (or use the system one with `/usr/local/include`):
+```bash
+mkdir -p $HOME/include
+```
+2. Grab a supplementary ELF header file (`elf.h`) with:
+```bash
+curl https://gist.githubusercontent.com/SamJakob/8b0de39e1d1fcde5c7df204d7e2d899b/raw/elf.h | tee $HOME/include/elf.h
+```
+3. Build `gnu-efi` with:
+```bash
+export CROSS_COMPILE="x86_64-elf-"
+export CFLAGS="-I $HOME/include"
+make
+make install PREFIX="$GCCPREFIX"
+```
