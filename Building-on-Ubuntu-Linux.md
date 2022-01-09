@@ -13,17 +13,48 @@ You may decide to set a variable for your prefix, so that you don't have to spec
 for each command:
 ```bash
 # For example...
-export PREFIX="$HOME/gcc"
-# Then $PREFIX can be used for your prefix in each command.
+export GCCPREFIX="$HOME/gcc"
+# Then $GCCPREFIX can be used for your prefix in each command.
 ```
 
 ## Building the build chain
-Download or clone the latest version of [gnu-binutils](https://ftp.gnu.org/gnu/binutils/).
-Note that we need to add `--enable-targets=all` to get EFI app support.
-Run the following commands to configure and build gnu-binutils:
+Download or clone the latest version of [`gnu-binutils`](https://ftp.gnu.org/gnu/binutils/).  
+Note that we need to add `--enable-targets=all` to get EFI app support.  
+Run the following commands to configure and build `gnu-binutils`:
 ```bash
-# Make sure to specify $PREFIX!!!!
-./configure --enable-targets=all --target="x86_64-elf" --disable-nls --prefix="$PREFIX"
+# Make sure to specify or substitute $GCCPREFIX!
+./configure --enable-targets=all --target="x86_64-elf" --disable-nls --prefix="$GCCPREFIX"
 make
 make install
 ```
+
+At this point, you'll need to **update your PATH** to include the cross-compiled linker and assembler
+tools. You can do this as follows:
+```bash
+# Assuming you're using bash as your shell.
+# If you're using zsh, `source ~/.zshrc` instead.
+source ~/.bashrc
+```
+
+Next, download or clone the latest version of [`gcc`](https://github.com/gcc-mirror/gcc/tags) (use v11.2.0+).
+Run the following commands to configure and build `gcc`:
+```bash
+# Downloads GMP, MPFR and MPC. (Requirements for building GCC).
+./contrib/download_prerequisites
+
+# Switch to a build directory
+# DON'T FORGET THIS STEP! Building in-tree is a bad idea,
+# will probably break and is otherwise not recommended.
+mkdir build-gcc
+cd build-gcc
+
+# Configure GCC for installation
+../configure --target=x86_64-elf --prefix="$GCCPREFIX" --disable-nls --without-isl --without-headers --enable-languages=c,c++ --with-as="$(which x86_64-elf-as)" --with-ld="$(which x86_64-elf-ld)" --disable-hosted-libstdcxx
+
+# Now make gcc and libgcc
+make all-gcc
+make install-gcc
+make all-target-libgcc
+make install-target-libgcc
+```
+
