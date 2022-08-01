@@ -13,7 +13,7 @@
    ```
 1. Next, run a similar procedure for the GCC ELF cross-compile toolchain:
    ```bash
-   brew install x86_64-elf-gcc --build-from-source -I
+   brew install x86_64-elf-gcc --build-from-source -i
    # gcc misbehaves if you don't install from a sub-directory
    mkdir x86_64-elf-gcc-build; cd x86_64-elf-gcc-build
    # after you ran brew install, it should have displayed a message indicating
