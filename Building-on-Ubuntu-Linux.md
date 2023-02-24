@@ -1,3 +1,5 @@
+> These instructions contain slight inaccuracies and need to be updated. Proceed at your own peril.
+
 Before setting up your toolchain, you'll need to decide upon an installation prefix.  
 If you're running as a privileged user, you can leave the prefix as the default for your platform.
 
