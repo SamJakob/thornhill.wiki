@@ -85,4 +85,13 @@ make install PREFIX="$GCCPREFIX"
 ```
 
 ## Building `cmake`
-Refer to step #1 of the [README Setup guide](https://github.com/SamJakob/thornhill#setup).
+Ensure you've cloned a version of CMake >= 3.20.
+```bash
+sudo apt install libssl-dev
+wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
+tar -zxvf cmake-3.20.2.tar.gz
+cd cmake-3.20.2
+./bootstrap
+make -j 8
+sudo make install
+```
