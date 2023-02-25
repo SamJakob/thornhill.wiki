@@ -64,10 +64,14 @@ make install-target-libgcc
 If you are able to install, or have `gnu-efi` already - you may just use that version.  
 Otherwise, you can clone the fork set up for this project. (It's a known compatible version of gnu-efi with a patch applied for Clang support. Note, however, that Clang support for this project was abandoned.)
 
-1. Clone `gnu-efi` to a desired location:
+1. Change to `gnu-efi` (`third-party/gnu-efi`):
 ```bash
-git clone https://github.com/SamJakob/gnu-efi
+git pull --recurse-submodules # Make sure submodules are up-to-date.
+cd third-party/gnu-efi
 ```
+
+> **NOTE:** This is a git submodule. You'll need to either clone the Thornhill repository with `git clone git@github.com:SamJakob/thornhill.git --recurse-submodules` (i.e., with the `--recurse-submodules` flag), or, alternatively - as shown - run `git pull --recurse-submodules` in `third-party/gnu-efi`.
+ 
 2. Create a local include directory for yourself (or use the system one with `/usr/local/include`):
 ```bash
 mkdir -p $HOME/include
