@@ -19,7 +19,7 @@ export GCCPREFIX="$HOME/gcc"
 # Then $GCCPREFIX can be used for your prefix in each command.
 ```
 
-## Building the build chain
+## Building the toolchain manually
 Download or clone the latest version of [`gnu-binutils`](https://ftp.gnu.org/gnu/binutils/).  
 Note that we need to add `--enable-targets=all` to get EFI app support.  
 Run the following commands to configure and build `gnu-binutils`:
