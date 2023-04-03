@@ -8,4 +8,4 @@ Then, copy this file to one of the following well known locations on your system
 * `/usr/share/edk2/x64/OVMF.fd`
 * `/opt/local/share/edk2/x64/OVMF.fd` (intended for macOS)
 
-> _We've attempted to cover all possible locations for this file, however the list seems to expand on pretty much every system we've set this up on, this should cover Arch Linux and Ubuntu out of the box, but macOS will require the file to be manually copied. Other systems might require this file to be copied, symlinked or otherwise into positioned (otherwise it's a wild goose chase with OVMF)._
+> _We've attempted to cover all possible locations for this file, however the list seems to expand on pretty much every system we've set this up on, this should cover Arch Linux and Ubuntu out of the box, but macOS will require the file to be manually copied. Other systems might require this file to be copied, symlinked or otherwise into one of the above locations (otherwise it's a wild goose chase with OVMF)._
