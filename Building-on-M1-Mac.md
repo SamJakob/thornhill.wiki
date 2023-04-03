@@ -1,4 +1,8 @@
-## Install the build chain
+You should be able to follow the instructions in the project README file to automatically set up and install the build chain (in a prefix within the repository). If you encounter problems, please proceed with [Install the build chain (manual steps)](#Install-the-build-chain-manual-steps).
+
+Once you have the build chain set up, just follow [Building `GNU-EFI`](#building-gnu-efi).
+
+## Install the build chain (manual steps)
 *Compile `x86_64-elf-binutils` with the tools we require, then compile the cross-compiler (`x86_64-elf-gcc`) without a hosted standard library.*
 
 1. Install `x86_64-elf-binutils` in interactive mode. We need to add `--enable-targets=all` to get EFI app support:
